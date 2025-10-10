@@ -1,5 +1,6 @@
-import type { INestApplication } from '@nestjs/common';
+import { type INestApplication } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
+import { OK_STATUS_CODE_GROUP } from 'src/constants.js';
 import request from 'supertest';
 import type { App } from 'supertest/types.js';
 
@@ -20,7 +21,7 @@ describe('AppController (e2e)', () => {
   it('/ (GET)', () => {
     return request(app.getHttpServer())
       .get('/')
-      .expect(200)
+      .expect(OK_STATUS_CODE_GROUP)
       .expect('Hello World!');
   });
 });
