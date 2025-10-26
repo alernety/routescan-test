@@ -43,6 +43,8 @@ export const REST_PORT_DEFAULT = 3000;
 // 1 millisecond (no cache)
 export const OFFSET_DEFAULT = 0;
 export const LIMIT_DEFAULT = 10;
+export const SYNC_INTERVAL_DEFAULT = 15_000;
+export const BATCH_SIZE_DEFAULT = 100;
 
 export const LIMIT_MAX = 100;
 export const GRACEFUL_SHUTDOWN_TIMEOUT_MS = SECOND;

@@ -15,6 +15,7 @@ import {
 } from 'class-validator';
 
 import {
+  BATCH_SIZE_DEFAULT,
   EEnvironment,
   ELogLevel,
   GLOBAL_PREFIX_DEFAULT,
@@ -25,6 +26,7 @@ import {
   REQUEST_TIMEOUT_DEFAULT,
   REST_HOST_DEFAULT,
   REST_PORT_DEFAULT,
+  SYNC_INTERVAL_DEFAULT,
 } from '../constants.js';
 
 export class Config {
@@ -50,6 +52,15 @@ export class Config {
   @Transform(({ value }) => value === 'true')
   @IsBoolean()
   SWAGGER: boolean = true;
+
+  @ValidateIf((obj, val) => val !== undefined)
+  @Transform(({ value }: { value: string }) =>
+    value.length ? value.split(/,\s*/u) : [],
+  )
+  @IsNotEmpty({ each: true })
+  @IsString({ each: true })
+  @IsArray()
+  CORS_ORIGIN?: string[];
 
   @Transform(({ value }) => value === 'true')
   @IsBoolean()
@@ -127,6 +138,24 @@ export class Config {
   @Min(1)
   @IsInt()
   CLICKHOUSE_MAX_OPEN_CONNECTIONS?: number;
+
+  /**
+   * Sync
+   */
+
+  @ValidateIf((obj, val) => val !== undefined)
+  @Type(() => Number)
+  @Max(INTEGER_SIGNED_32_BIT_MAX)
+  @Min(1)
+  @IsInt()
+  SYNC_INTERVAL = SYNC_INTERVAL_DEFAULT;
+
+  @ValidateIf((obj, val) => val !== undefined)
+  @Type(() => Number)
+  @Max(INTEGER_SIGNED_32_BIT_MAX)
+  @Min(1)
+  @IsInt()
+  BATCH_SIZE = BATCH_SIZE_DEFAULT;
 }
 
 /**

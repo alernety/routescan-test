@@ -13,7 +13,7 @@ type Query {
   transactionsByValue(limit: Int! = 25, offset: Int! = 0, order: ESortOrder! = DESC): TransactionList!
 }
 
-"""Una transazione sulla blockchain C-Chain"""
+"""Transaction on blockchain C-Chain"""
 type Transaction {
   blockNumber: Float!
   from: String!
@@ -26,6 +26,8 @@ type Transaction {
   timestamp: String!
   to: String!
   transactionIndex: Float!
+
+  """Used string to permit to use huge values"""
   value: String!
 }
 
