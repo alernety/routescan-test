@@ -92,6 +92,48 @@ export class Config {
   @Transform(({ value }) => value === 'true')
   @IsBoolean()
   LOGGER_ONLY_JSON: boolean = false;
+
+  /**
+   * ClickHouse
+   */
+
+  @ValidateIf((obj, val) => val !== undefined)
+  @IsString()
+  CLICKHOUSE_HOST?: string;
+
+  @ValidateIf((obj, val) => val !== undefined)
+  @Type(() => Number)
+  @Max(PORT_MAX)
+  @Min(0)
+  @IsInt()
+  CLICKHOUSE_PORT?: number;
+
+  @ValidateIf((obj, val) => val !== undefined)
+  @IsString()
+  CLICKHOUSE_USERNAME?: string;
+
+  @ValidateIf((obj, val) => val !== undefined)
+  @IsString()
+  CLICKHOUSE_PASSWORD?: string;
+
+  @ValidateIf((obj, val) => val !== undefined)
+  @IsString()
+  CLICKHOUSE_DATABASE?: string;
+
+  @Transform(({ value }) => value === 'true')
+  @IsBoolean()
+  CLICKHOUSE_DEBUG: boolean = false;
+
+  @Transform(({ value }) => value === 'true')
+  @IsBoolean()
+  CLICKHOUSE_USE_GZIP: boolean = false;
+
+  @ValidateIf((obj, val) => val !== undefined)
+  @Type(() => Number)
+  @Max(INTEGER_SIGNED_32_BIT_MAX)
+  @Min(1)
+  @IsInt()
+  CLICKHOUSE_MAX_OPEN_CONNECTIONS?: number;
 }
 
 /**
