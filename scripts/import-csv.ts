@@ -3,7 +3,7 @@ import { createInterface } from 'readline';
 
 import { NestFactory } from '@nestjs/core';
 
-import { AppModule } from '../src/app.module.js';
+import { ClickhouseModule } from '../src/clickhouse/clickhouse.module.js';
 import { ClickhouseService } from '../src/clickhouse/clickhouse.service.js';
 
 interface CsvTransaction {
@@ -174,27 +174,15 @@ class OptimizedCsvImporter {
 
     if (from && from !== 'null') {
       addressTransactions.push({
+        ...mainTransaction,
         involvedAddress: from,
-        blockNumber: mainTransaction.blockNumber,
-        transactionIndex: mainTransaction.transactionIndex,
-        value: mainTransaction.value,
-        from: mainTransaction.from,
-        to: mainTransaction.to,
-        timestamp: mainTransaction.timestamp,
-        status: mainTransaction.status,
       });
     }
 
     if (to && to !== 'null') {
       addressTransactions.push({
+        ...mainTransaction,
         involvedAddress: to,
-        blockNumber: mainTransaction.blockNumber,
-        transactionIndex: mainTransaction.transactionIndex,
-        value: mainTransaction.value,
-        from: mainTransaction.from,
-        to: mainTransaction.to,
-        timestamp: mainTransaction.timestamp,
-        status: mainTransaction.status,
       });
     }
 
@@ -316,7 +304,7 @@ async function main() {
 
   const csvFilePath = args.at(0)!;
 
-  const app = await NestFactory.createApplicationContext(AppModule);
+  const app = await NestFactory.createApplicationContext(ClickhouseModule);
 
   try {
     const clickhouseService = app.get(ClickhouseService);
