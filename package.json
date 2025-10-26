@@ -29,6 +29,7 @@
     ]
   },
   "dependencies": {
+    "@clickhouse/client": "^1.12.1",
     "@nestjs/common": "^11.1.6",
     "@nestjs/config": "^4.0.2",
     "@nestjs/core": "^11.1.6",
