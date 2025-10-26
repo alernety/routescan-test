@@ -99,14 +99,7 @@ export class Config {
 
   @ValidateIf((obj, val) => val !== undefined)
   @IsString()
-  CLICKHOUSE_HOST?: string;
-
-  @ValidateIf((obj, val) => val !== undefined)
-  @Type(() => Number)
-  @Max(PORT_MAX)
-  @Min(0)
-  @IsInt()
-  CLICKHOUSE_PORT?: number;
+  CLICKHOUSE_URL?: string;
 
   @ValidateIf((obj, val) => val !== undefined)
   @IsString()
