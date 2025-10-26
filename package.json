@@ -14,6 +14,7 @@
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
+    "start:clickhouse": "docker compose up -d",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\"",
     "lint:fix": "npm run lint -- --fix",
     "test": "NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" pnpm jest",
