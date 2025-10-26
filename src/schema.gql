@@ -1,0 +1,35 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+enum ESortOrder {
+  ASC
+  DESC
+}
+
+type Query {
+  transactionCount(address: String!): Float!
+  transactionsByAddress(address: String!, limit: Int! = 25, offset: Int! = 0, order: ESortOrder! = DESC): TransactionList!
+  transactionsByValue(limit: Int! = 25, offset: Int! = 0, order: ESortOrder! = DESC): TransactionList!
+}
+
+"""Una transazione sulla blockchain C-Chain"""
+type Transaction {
+  blockNumber: Float!
+  from: String!
+  gas: String!
+  gasPrice: String!
+  gasUsed: String
+  status: Boolean!
+
+  """Effectively is DateTime in ISO format"""
+  timestamp: String!
+  to: String!
+  transactionIndex: Float!
+  value: String!
+}
+
+type TransactionList {
+  items: [Transaction!]!
+  total: Int!
+}

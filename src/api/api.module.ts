@@ -5,6 +5,8 @@ import { MercuriusDriver, type MercuriusDriverConfig } from '@nestjs/mercurius';
 import { ClickhouseModule } from '../clickhouse/clickhouse.module.js';
 import { GraphqlOptions } from '../options/graphql.options.js';
 
+import { TransactionModule } from './transaction/transaction.module.js';
+
 @Module({
   imports: [
     ClickhouseModule,
@@ -12,6 +14,7 @@ import { GraphqlOptions } from '../options/graphql.options.js';
       driver: MercuriusDriver,
       useClass: GraphqlOptions,
     }),
+    TransactionModule,
   ],
   providers: [],
 })
